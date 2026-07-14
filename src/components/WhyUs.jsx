@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Building2, Shield, Star, Clock } from 'lucide-react';
 
 const stats = [
@@ -25,9 +26,26 @@ const stats = [
 
 export default function WhyUs() {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+    <section id="about" className="py-20 lg:py-28 relative overflow-hidden">
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            'url(https://images.pexels.com/photos/7640435/pexels-photo-7640435.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)',
+        }}
+      />
+      {/* Light white overlay to keep text readable */}
+      <div className="absolute inset-0 bg-white/70" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <span className="text-sm font-semibold text-[#1565C0] uppercase tracking-wider">
             Warum DV Premium Clean?
           </span>
@@ -37,15 +55,19 @@ export default function WhyUs() {
           <p className="text-[#6B7280] leading-relaxed">
             Seit Jahren sind wir der zuverlässige Partner für Gebäudereinigung, Wäscheservice und Schneiderei in Wien.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <div
+              <motion.div
                 key={index}
-                className="bg-white rounded-2xl p-8 text-center border border-gray-100 hover:border-[#2E9BF0]/30 hover:shadow-md transition-all duration-300"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white/70 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/50 hover:border-[#2E9BF0]/30 hover:shadow-md hover:bg-white/90 transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-xl bg-[#2E9BF0]/10 flex items-center justify-center mx-auto mb-5">
                   <Icon size={26} className="text-[#1565C0]" />
@@ -56,7 +78,7 @@ export default function WhyUs() {
                 <p className="text-sm text-[#6B7280] leading-relaxed">
                   {stat.label}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,32 +1,34 @@
+import { motion } from 'framer-motion';
+
 const images = [
   {
-    src: '/src/assets/images/placeholder-1.jpg',
-    alt: 'Moderne Büroreinigung',
+    src: 'https://images.pexels.com/photos/34589922/pexels-photo-34589922.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Büroreinigung — Reinigungskraft mit Bodenpflege',
     category: 'Reinigung',
   },
   {
-    src: '/src/assets/images/placeholder-2.jpg',
-    alt: 'Frische Wäsche',
+    src: 'https://images.pexels.com/photos/18885426/pexels-photo-18885426.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Professionelle Fensterreinigung',
+    category: 'Reinigung',
+  },
+  {
+    src: 'https://images.pexels.com/photos/4386143/pexels-photo-4386143.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Moderne Waschmaschinen im Wäscheservice',
     category: 'Wäsche',
   },
   {
-    src: '/src/assets/images/placeholder-3.jpg',
-    alt: 'Maßschneiderei Detail',
+    src: 'https://images.pexels.com/photos/28576619/pexels-photo-28576619.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Frisch gebügelte Kleidung — Bügelservice',
+    category: 'Wäsche',
+  },
+  {
+    src: 'https://images.pexels.com/photos/17731748/pexels-photo-17731748.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Maßschneiderei — Schneider bei der Anprobe',
     category: 'Schneiderei',
   },
   {
-    src: '/src/assets/images/placeholder-4.jpg',
-    alt: 'Fensterreinigung',
-    category: 'Reinigung',
-  },
-  {
-    src: '/src/assets/images/placeholder-5.jpg',
-    alt: 'Bügelservice',
-    category: 'Wäsche',
-  },
-  {
-    src: '/src/assets/images/placeholder-6.jpg',
-    alt: 'Anzuganpassung',
+    src: 'https://images.pexels.com/photos/27872045/pexels-photo-27872045.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+    alt: 'Nähmaschine — Detailarbeit in der Schneiderei',
     category: 'Schneiderei',
   },
 ];
@@ -35,7 +37,13 @@ export default function Gallery() {
   return (
     <section id="gallery" className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <span className="text-sm font-semibold text-[#1565C0] uppercase tracking-wider">
             Einblicke
           </span>
@@ -43,45 +51,46 @@ export default function Gallery() {
             Unsere Arbeit im Bild.
           </h2>
           <p className="text-[#6B7280] leading-relaxed">
-            Qualität, die man sieht – aus Reinigung, Wäscheservice und Schneiderei.
+            Qualität, die man sieht — aus Reinigung, Wäscheservice und Schneiderei.
           </p>
-        </div>
-
-        {/* Placeholder notice */}
-        <div className="mb-10 p-4 bg-[#BEE7FF]/30 border border-[#2E9BF0]/20 rounded-xl text-center">
-          <p className="text-sm text-[#1565C0] font-medium">
-            📸 Platzhalter-Bilder — echte Fotos werden vor dem Launch eingefügt.
-          </p>
-        </div>
+        </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {images.map((image, index) => (
-            <div
+            <motion.div
               key={index}
-              className="group relative rounded-2xl overflow-hidden bg-gray-200 aspect-[4/3]"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-gray-100"
             >
-              {/* Placeholder gradient instead of image */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0E2A57]/10 via-[#1565C0]/10 to-[#2E9BF0]/10 flex items-center justify-center">
-                <div className="text-center px-4">
-                  <div className="w-12 h-12 rounded-full bg-white/60 flex items-center justify-center mx-auto mb-3">
-                    <svg className="w-6 h-6 text-[#1565C0]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.41a2.25 2.25 0 013.182 0l2.909 2.91m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                    </svg>
-                  </div>
-                  <p className="text-xs text-[#0E2A57]/50 font-medium">{image.alt}</p>
-                  <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-xs bg-white/50 text-[#1565C0]">
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+              />
+
+              {/* Hover overlay */}
+              <div className="absolute inset-0 bg-[#0E2A57]/0 group-hover:bg-[#0E2A57]/60 transition-colors duration-300 flex items-end">
+                <div className="p-5 w-full translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#2E9BF0] text-white mb-2">
                     {image.category}
                   </span>
+                  <p className="text-white text-sm font-medium">
+                    {image.alt}
+                  </p>
                 </div>
               </div>
 
-              {/* Category badge */}
-              <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#0E2A57] text-white">
+              {/* Category badge — visible by default, hides on hover */}
+              <div className="absolute top-4 left-4 group-hover:opacity-0 transition-opacity duration-300">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#0E2A57]/80 backdrop-blur-sm text-white">
                   {image.category}
                 </span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

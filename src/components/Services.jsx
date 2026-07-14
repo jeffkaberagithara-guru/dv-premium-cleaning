@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Building2,
   Sparkles,
@@ -13,6 +14,15 @@ import {
   HeartHandshake,
   UserCheck,
 } from 'lucide-react';
+
+const categoryImages = {
+  cleaning:
+    'url(https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)',
+  laundry:
+    'url(https://images.pexels.com/photos/8774650/pexels-photo-8774650.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)',
+  tailoring:
+    'url(https://images.pexels.com/photos/18181977/pexels-photo-18181977.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)',
+};
 
 const cleaningServices = [
   {
@@ -98,39 +108,77 @@ const tabs = [
   { id: 'tailoring', label: 'Schneiderei', icon: Scissors },
 ];
 
-function ServiceCard({ icon: Icon, title, description, featured, badge }) {
+function ServiceCard({ icon: Icon, title, description, badge, index }) {
   return (
-    <div
-      className={`relative group rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg ${
-        featured
-          ? 'bg-[#0E2A57] text-white'
-          : 'bg-white text-[#0E2A57] border border-gray-100 hover:border-[#2E9BF0]/30'
-      }`}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="relative group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg bg-white text-[#0E2A57] border border-gray-100 hover:border-[#2E9BF0]/30"
     >
-      <div
-        className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300 ${
-          featured
-            ? 'bg-[#2E9BF0]/20 text-[#2E9BF0]'
-            : 'bg-[#2E9BF0]/10 text-[#1565C0] group-hover:bg-[#2E9BF0]/20'
-        }`}
-      >
-        <Icon size={24} />
+      <div className="p-6 sm:p-8">
+        <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-[#2E9BF0]/10 text-[#1565C0] group-hover:bg-[#2E9BF0]/20 transition-colors duration-300">
+          <Icon size={24} />
+        </div>
+
+        {badge && (
+          <span className="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-medium bg-[#2E9BF0]/20 text-[#2E9BF0]">
+            {badge}
+          </span>
+        )}
+
+        <h3 className="text-lg font-semibold mb-2 text-[#0E2A57]">
+          {title}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-[#6B7280]">
+          {description}
+        </p>
       </div>
+    </motion.div>
+  );
+}
 
-      {badge && (
-        <span className="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-medium bg-[#2E9BF0]/20 text-[#2E9BF0]">
-          {badge}
-        </span>
-      )}
+function FeaturedServiceCard({ icon: Icon, title, description, badge, index, category }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="relative group rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-[#0E2A57]/30 sm:col-span-2 sm:row-span-2"
+    >
+      {/* Background image with hover zoom */}
+      <div
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+        style={{ backgroundImage: categoryImages[category] }}
+      />
 
-      <h3 className={`text-lg font-semibold mb-2 ${featured ? 'text-white' : 'text-[#0E2A57]'}`}>
-        {title}
-      </h3>
+      {/* Gradient overlay: transparent at top, navy at bottom */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E2A57] via-[#0E2A57]/60 to-transparent" />
 
-      <p className={`text-sm leading-relaxed ${featured ? 'text-white/70' : 'text-[#6B7280]'}`}>
-        {description}
-      </p>
-    </div>
+      {/* Content pinned to bottom */}
+      <div className="relative z-10 flex flex-col justify-end h-full min-h-[320px] p-6 sm:p-8">
+        <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-white/20 backdrop-blur-sm text-white">
+          <Icon size={24} />
+        </div>
+
+        {badge && (
+          <span className="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-sm text-white">
+            {badge}
+          </span>
+        )}
+
+        <h3 className="text-xl sm:text-2xl font-bold mb-3 text-white">
+          {title}
+        </h3>
+
+        <p className="text-sm sm:text-base leading-relaxed text-white/90 max-w-md">
+          {description}
+        </p>
+      </div>
+    </motion.div>
   );
 }
 
@@ -152,7 +200,13 @@ export default function Services() {
   return (
     <section id="services" className="py-20 lg:py-28 bg-[#F5F7FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
           <span className="text-sm font-semibold text-[#1565C0] uppercase tracking-wider">
             Unsere Dienstleistungen
           </span>
@@ -163,9 +217,15 @@ export default function Services() {
             Von der Gebäudereinigung über Wäschepflege bis zur Maßschneiderei – 
             wir bieten alles aus einer Hand, in Wien und Umgebung.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12"
+        >
           {tabs.map((tab) => {
             const TabIcon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -184,7 +244,7 @@ export default function Services() {
               </button>
             );
           })}
-        </div>
+        </motion.div>
 
         <div className="flex justify-center mb-10">
           <div className="flex gap-2 bg-white rounded-full p-1.5 shadow-sm">
@@ -202,9 +262,27 @@ export default function Services() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {servicesMap[activeTab].map((service, index) => (
-            <ServiceCard key={index} {...service} />
-          ))}
+          <AnimatePresence mode="wait">
+            {servicesMap[activeTab].map((service, index) => {
+              if (service.featured) {
+                return (
+                  <FeaturedServiceCard
+                    key={`${activeTab}-${index}`}
+                    {...service}
+                    index={index}
+                    category={activeTab}
+                  />
+                );
+              }
+              return (
+                <ServiceCard
+                  key={`${activeTab}-${index}`}
+                  {...service}
+                  index={index}
+                />
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
     </section>

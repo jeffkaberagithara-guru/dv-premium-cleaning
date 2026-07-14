@@ -1,4 +1,12 @@
+import { motion } from 'framer-motion';
 import { ClipboardList, Truck, CheckCircle, Package } from 'lucide-react';
+
+const stepImages = {
+  '01': 'https://images.pexels.com/photos/6517227/pexels-photo-6517227.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+  '02': 'https://images.pexels.com/photos/7363099/pexels-photo-7363099.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+  '03': 'https://images.pexels.com/photos/9462665/pexels-photo-9462665.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+  '04': 'https://images.pexels.com/photos/8156757/pexels-photo-8156757.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2',
+};
 
 const steps = [
   {
@@ -35,7 +43,13 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <span className="text-sm font-semibold text-[#1565C0] uppercase tracking-wider">
             So funktioniert's
           </span>
@@ -45,40 +59,62 @@ export default function HowItWorks() {
           <p className="text-[#6B7280] leading-relaxed">
             In vier Schritten zu einem sauberen Zuhause, frischer Wäsche und perfekt sitzender Kleidung.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {steps.map((step, index) => {
             const Icon = step.icon;
             const isLast = index === steps.length - 1;
             return (
-              <div key={step.number} className="relative">
-                <div className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 hover:border-[#2E9BF0]/30 hover:shadow-md transition-all duration-300 h-full">
-                  <span className="text-5xl font-extrabold text-[#2E9BF0]/20">
-                    {step.number}
-                  </span>
-
-                  <div className="w-12 h-12 rounded-xl bg-[#0E2A57] flex items-center justify-center mt-4 mb-5">
-                    <Icon size={22} className="text-[#2E9BF0]" />
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="relative group"
+              >
+                <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:border-[#2E9BF0]/30 hover:shadow-md transition-all duration-300 h-full">
+                  {/* Step image */}
+                  <div className="h-48 relative overflow-hidden bg-gray-100">
+                    <img
+                      src={stepImages[step.number]}
+                      alt={step.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    {/* Number badge */}
+                    <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[#0E2A57] text-white flex items-center justify-center text-sm font-bold shadow-lg">
+                      {step.number}
+                    </div>
+                    {/* Gradient fade at bottom of image */}
+                    <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white to-transparent" />
                   </div>
 
-                  <h3 className="text-lg font-semibold text-[#0E2A57] mb-2">
-                    {step.title}
-                  </h3>
+                  {/* Content */}
+                  <div className="p-6 sm:p-8 pt-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#0E2A57] flex items-center justify-center mb-4">
+                      <Icon size={20} className="text-[#2E9BF0]" />
+                    </div>
 
-                  <p className="text-sm text-[#6B7280] leading-relaxed">
-                    {step.description}
-                  </p>
+                    <h3 className="text-lg font-semibold text-[#0E2A57] mb-2">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-sm text-[#6B7280] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
 
                 {!isLast && (
-                  <div className="hidden lg:block absolute top-1/2 -right-4 z-10">
+                  <div className="hidden lg:block absolute top-24 -right-4 z-10">
                     <svg
                       width="24"
                       height="24"
                       viewBox="0 0 24 24"
                       fill="none"
-                      className="text-[#2E9BF0]/30"
+                      className="text-[#2E9BF0]/40"
                     >
                       <path
                         d="M5 12h14M13 5l7 7-7 7"
@@ -90,7 +126,7 @@ export default function HowItWorks() {
                     </svg>
                   </div>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>

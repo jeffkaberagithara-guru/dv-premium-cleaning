@@ -1,9 +1,9 @@
+import { motion } from 'framer-motion';
 import { Phone, MessageCircle } from 'lucide-react';
 
 export default function CTA() {
   return (
-    <section className="py-20 lg:py-24 bg-[#0E2A57] relative overflow-hidden">
-      {/* Background pattern */}
+    <section className="py-16 sm:py-20 lg:py-24 bg-[#0E2A57] relative overflow-hidden">
       <div className="absolute inset-0 opacity-5">
         <div
           className="w-full h-full"
@@ -16,32 +16,50 @@ export default function CTA() {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 sm:mb-6"
+        >
           Bereit für ein sauberes Erlebnis?
-        </h2>
-        <p className="text-lg text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-base sm:text-lg text-white/70 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed"
+        >
           Ob Gebäudereinigung, Wäscheservice oder Schneiderei – wir sind für Sie da. 
           Kontaktieren Sie uns noch heute für ein unverbindliches Angebot.
-        </p>
+        </motion.p>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4"
+        >
           <a
             href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-[#0E2A57] bg-white hover:bg-[#2E9BF0] hover:text-white rounded-lg transition-all duration-300 shadow-lg shadow-black/20"
+            className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-[#0E2A57] bg-white hover:bg-[#2E9BF0] hover:text-white rounded-lg transition-all duration-300 shadow-lg shadow-black/20"
           >
-            <Phone size={20} />
+            <Phone size={18} className="sm:w-5 sm:h-5" />
             Gratis Erstberatung & Angebot
           </a>
           <a
             href="https://wa.me/4368110785349"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white border-2 border-white/40 hover:border-[#2E9BF0] hover:bg-[#2E9BF0]/10 rounded-lg transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-white border-2 border-white/40 hover:border-[#2E9BF0] hover:bg-[#2E9BF0]/10 rounded-lg transition-all duration-300"
           >
-            <MessageCircle size={20} />
+            <MessageCircle size={18} className="sm:w-5 sm:h-5" />
             WhatsApp Chat starten
           </a>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

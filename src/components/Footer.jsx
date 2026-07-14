@@ -34,10 +34,17 @@ export default function Footer() {
     <footer className="bg-[#0A1F40] text-white">
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
           {/* Company info */}
           <div className="sm:col-span-2">
-            <h3 className="text-xl font-bold mb-4">DV Premium Clean</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <img
+                src="/logo.png"
+                alt="DV Premium Clean"
+                className="h-8 w-auto"
+              />
+              <span className="text-xl font-bold">DV Premium Clean</span>
+            </div>
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
               Ihr Rundum-Service für Sauberkeit, Wäsche und Schneiderei in Wien. 
               Professionell, gründlich, zuverlässig – seit 2018.
@@ -97,7 +104,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
             <p>© {new Date().getFullYear()} DV Premium Clean. Alle Rechte vorbehalten.</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
               <span>Inhaber: Dusan Jovanovic</span>
               <span className="hidden sm:inline">·</span>
               <span>FirmenABC-Nr: 7511316</span>

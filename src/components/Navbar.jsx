@@ -16,12 +16,15 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#home" className="flex items-center gap-2 flex-shrink-0">
+          <a href="#home" className="flex items-center gap-3 flex-shrink-0">
             <img
-              src="/src/assets/images/logo.png"
+              src="/logo.png"
               alt="DV Premium Clean"
               className="h-8 sm:h-10 w-auto"
             />
+            <span className="text-base sm:text-lg font-bold text-[#0E2A57] leading-tight">
+              DV Premium Clean
+            </span>
           </a>
 
           <ul className="hidden lg:flex items-center gap-6 xl:gap-8">

@@ -6,6 +6,7 @@ import WhyUs from './components/WhyUs';
 import Gallery from './components/Gallery';
 import Testimonials from './components/Testimonials';
 import CTA from './components/CTA';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <Gallery />
       <Testimonials />
       <CTA />
+      <Contact />
       <Footer />
     </div>
   );
